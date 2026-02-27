@@ -1,0 +1,50 @@
+# LLM Model Configurations
+
+# Ollama Models
+ollama:
+  llama3.1:8b:
+    name: llama3.1:8b
+    context_window: 8192
+    recommended_for: relationship_extraction
+    temperature: 0.1
+    max_tokens: 1000
+  
+  qwen2.5:7b:
+    name: qwen2.5:7b
+    context_window: 32768
+    recommended_for: relationship_extraction
+    temperature: 0.1
+    max_tokens: 1000
+
+# Groq Models
+groq:
+  llama-3.1-8b-instant:
+    name: llama-3.1-8b-instant
+    context_window: 8192
+    recommended_for: relationship_extraction
+    temperature: 0.1
+    max_tokens: 1000
+    
+  llama-3.1-70b-versatile:
+    name: llama-3.1-70b-versatile
+    context_window: 8192
+    recommended_for: complex_relationships
+    temperature: 0.1
+    max_tokens: 1500
+
+# Anthropic Models (for evaluation)
+anthropic:
+  claude-sonnet-4.5:
+    name: claude-sonnet-4.5
+    context_window: 200000
+    recommended_for: evaluation
+    temperature: 0.0
+    max_tokens: 2000
+  
+  claude-opus-4:
+    name: claude-opus-4
+    context_window: 200000
+    recommended_for: complex_evaluation
+    temperature: 0.0
+    max_tokens: 4000
+

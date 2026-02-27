@@ -1,0 +1,86 @@
+services:
+  neo4j:
+    image: neo4j:latest
+    container_name: neo4j
+    volumes:
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j/logs:/logs
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j/data:/data
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j/plugins:/plugins
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j/import:/var/lib/neo4j/import
+    environment:
+      - NEO4J_AUTH=neo4j/your_password
+      - NEO4J_server_memory_pagecache_size=512M
+      - NEO4J_server_memory_heap_initial__size=512M
+      - NEO4J_server_memory_heap_max__size=1G
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    restart: always
+    networks:
+      - neo4j_net
+
+  neo4j-test:
+    image: neo4j:latest
+    container_name: neo4j-test
+    volumes:
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-test/logs:/logs
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-test/data:/data
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-test/plugins:/plugins
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-test/import:/var/lib/neo4j/import
+    environment:
+      - NEO4J_AUTH=neo4j/test_password
+      - NEO4J_server_memory_pagecache_size=512M
+      - NEO4J_server_memory_heap_initial__size=512M
+      - NEO4J_server_memory_heap_max__size=1G
+    ports:
+      - "8474:7474"
+      - "8687:7687"
+    restart: always
+    networks:
+      - neo4j_net
+
+  neo4j-forward:
+    image: neo4j:2025.12.1
+    container_name: neo4j-forward
+    volumes:
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-forward/logs:/logs
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-forward/data:/data
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-forward/plugins:/plugins
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-forward/import:/var/lib/neo4j/import
+    environment:
+      - NEO4J_AUTH=neo4j/your_password
+      - NEO4J_server_memory_pagecache_size=1G
+      - NEO4J_server_memory_heap_initial__size=1G
+      - NEO4J_server_memory_heap_max__size=1G
+    ports:
+      - "8475:7474"
+      - "8688:7687"
+    restart: always
+    networks:
+      - neo4j_net
+
+  neo4j-kgfusion:
+    image: neo4j:latest
+    container_name: neo4j-kgfusion
+    volumes:
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-kgfusion/logs:/logs
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-kgfusion/data:/data
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-kgfusion/plugins:/plugins
+      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-kgfusion/import:/var/lib/neo4j/import
+    environment:
+      - NEO4J_AUTH=neo4j/your_password
+      - NEO4J_server_memory_pagecache_size=512M
+      - NEO4J_server_memory_heap_initial__size=512M
+      - NEO4J_server_memory_heap_max__size=1G
+    ports:
+      - "9474:7474"
+      - "9687:7687"
+    restart: always
+    networks:
+      - neo4j_net
+
+networks:
+  neo4j_net:
+    driver: bridge
+    external: true
+    name: knowledge-graph-network

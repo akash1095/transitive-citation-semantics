@@ -1,0 +1,97 @@
+# Semantic Relationship Types for Citation Analysis
+
+# Relationship type definitions with descriptions and examples
+relationship_types:
+  
+  extends:
+    description: "Paper B extends the work of Paper A by building upon its methods or findings"
+    direction: forward
+    examples:
+      - "extends the methodology"
+      - "builds upon the framework"
+      - "improves the approach"
+  
+  applies:
+    description: "Paper B applies the methods or findings from Paper A to a new domain or problem"
+    direction: forward
+    examples:
+      - "applies the technique to"
+      - "uses the method for"
+      - "adapts the approach for"
+  
+  critiques:
+    description: "Paper B critiques or challenges the findings or methods of Paper A"
+    direction: forward
+    examples:
+      - "challenges the assumption"
+      - "identifies limitations in"
+      - "questions the validity of"
+  
+  surveys:
+    description: "Paper B surveys or reviews Paper A as part of a broader literature review"
+    direction: forward
+    examples:
+      - "reviews the literature including"
+      - "surveys recent work such as"
+      - "provides an overview of"
+  
+  compares:
+    description: "Paper B compares its work with Paper A"
+    direction: bidirectional
+    examples:
+      - "compares our approach with"
+      - "contrasts our results with"
+      - "benchmarks against"
+  
+  uses_dataset:
+    description: "Paper B uses a dataset introduced or used in Paper A"
+    direction: forward
+    examples:
+      - "uses the dataset from"
+      - "evaluates on the benchmark introduced in"
+      - "experiments with data from"
+  
+  motivates:
+    description: "Paper A motivates the research in Paper B"
+    direction: backward
+    examples:
+      - "motivated by the work of"
+      - "inspired by"
+      - "following the approach of"
+  
+  provides_background:
+    description: "Paper A provides background or foundational knowledge for Paper B"
+    direction: backward
+    examples:
+      - "provides background on"
+      - "introduces the concept of"
+      - "establishes the foundation for"
+  
+  similar_approach:
+    description: "Paper B uses a similar approach to Paper A"
+    direction: bidirectional
+    examples:
+      - "similar to the approach in"
+      - "follows a comparable method to"
+      - "uses techniques similar to"
+  
+  contradicts:
+    description: "Paper B contradicts or refutes findings from Paper A"
+    direction: forward
+    examples:
+      - "contradicts the findings of"
+      - "refutes the claim that"
+      - "shows different results from"
+
+# Confidence thresholds
+confidence_thresholds:
+  high: 0.8
+  medium: 0.5
+  low: 0.3
+
+# Direction definitions
+directions:
+  forward: "From cited paper to citing paper (L-n to L+m)"
+  backward: "From citing paper to cited paper (L+m to L-n)"
+  bidirectional: "Can occur in both directions"
+

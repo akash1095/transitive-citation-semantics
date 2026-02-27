@@ -1,0 +1,89 @@
+# Default Configuration for Transitive Citation Semantics Framework
+
+# Citation Graph Settings
+citation_graph:
+  backward_layers: 2  # L-1, L-2
+  forward_layers: 2   # L+1, L+2
+  max_papers_per_layer: 100
+  include_abstracts: true
+  include_authors: true
+
+# Neo4j Knowledge Graph Settings
+neo4j:
+  uri: ${NEO4J_URI}
+  user: ${NEO4J_USER}
+  password: ${NEO4J_PASSWORD}
+  database: neo4j
+  max_connection_lifetime: 3600
+  max_connection_pool_size: 50
+  connection_timeout: 30
+
+# Semantic Scholar API Settings
+semantic_scholar:
+  api_key: ${SEMANTIC_SCHOLAR_API_KEY}
+  base_url: https://api.semanticscholar.org/graph/v1
+  rate_limit_delay: 1.0
+  max_retries: 3
+  timeout: 30
+  fields:
+    - paperId
+    - title
+    - abstract
+    - year
+    - authors
+    - venue
+    - citationCount
+    - referenceCount
+    - citations
+    - references
+    - fieldsOfStudy
+
+# LLM Settings for Relationship Extraction
+llm:
+  provider: ollama  # ollama or groq
+  ollama:
+    base_url: ${OLLAMA_BASE_URL}
+    model: ${OLLAMA_MODEL}
+    temperature: 0.1
+    max_tokens: 1000
+  groq:
+    api_key: ${GROQ_API_KEY}
+    model: ${GROQ_MODEL}
+    temperature: 0.1
+    max_tokens: 1000
+
+# Evaluation Settings
+evaluation:
+  provider: anthropic
+  anthropic:
+    api_key: ${ANTHROPIC_API_KEY}
+    model: ${ANTHROPIC_MODEL}
+    temperature: 0.0
+    max_tokens: 2000
+  metrics:
+    - precision
+    - recall
+    - f1_score
+    - agreement_score
+
+# Caching Settings
+cache:
+  enabled: ${CACHE_ENABLED}
+  directory: ${CACHE_DIR}
+  ttl_days: 30
+  max_size_mb: 1000
+
+# Logging Settings
+logging:
+  level: ${LOG_LEVEL}
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/citation_semantics.log
+  console: true
+
+# Processing Settings
+processing:
+  max_workers: ${MAX_WORKERS}
+  batch_size: 10
+  progress_bar: true
+  save_intermediate: true
+
