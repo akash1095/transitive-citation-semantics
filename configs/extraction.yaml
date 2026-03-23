@@ -1,0 +1,82 @@
+
+openai:
+  base_url: "http://198.53.64.194:35634/v1"  # vLLM endpoint (local or Vast.ai)
+  api_key: "63ec3fe2756d66b8cb832f307100e9259fe7e07e6db94c1747d16a3d9c06a273"  # Set to "EMPTY" for local vLLM, or your Vast.ai API key
+  model: "Qwen/Qwen3-8B"  # Model name as served by vLLM
+  temperature: 0.0  # Low temperature for consistent extraction
+  max_tokens: 1024  # Max tokens to generate
+  timeout: 120  # Request timeout in seconds
+  max_retries: 3  # Number of retries on failure
+
+  # vLLM-specific optimizations
+  use_guided_json: false  # Enable guided JSON generation (vLLM only)
+  enable_thinking: true  # Enable thinking mode for Qwen 3
+
+# Extraction Settings
+extraction:
+  # Performance tuning for RTX 3090 with vLLM (Qwen3-8B):
+  # - max_concurrent: How many requests to send in parallel to vLLM
+  # - batch_size: How many pairs to process before saving to Neo4j
+  #
+  # RTX 3090 Optimization Profiles:
+  #
+  # BALANCED (Recommended - ~40-60 pairs/min):
+  #   batch_size: 32, max_concurrent: 8
+  #
+  # AGGRESSIVE (~60-90 pairs/min):
+  #   batch_size: 48, max_concurrent: 12
+  #
+  # MAXIMUM (~80-120 pairs/min - may cause OOM):
+  #   batch_size: 64, max_concurrent: 16
+  #
+  # Monitor GPU with: watch -n 1 nvidia-smi
+  # If you see OOM errors, reduce max_concurrent first, then batch_size
+
+  batch_size: 1           # Pairs per batch before saving to Neo4j
+  max_concurrent: 8  # Parallel requests to vLLM (increase to 12-16 if stable)
+
+  # Filters for citation pairs
+  filters:
+    min_citation_count: 0  # Minimum citations for either paper (0 = no filter)
+    head_min_year: 2022    # Minimum year for citing paper (null = no filter)
+    tail_min_year: 2022    # Minimum year for cited paper (null = no filter)
+  
+  # Processing limits
+  limit: null              # Max pairs to process (null = all unprocessed)
+  
+  # Resume behavior
+  skip_processed: true     # Skip pairs with existing semantic relationships
+
+# Neo4j Database Settings
+neo4j:
+  uri: "bolt://localhost:7687"
+  username: "neo4j"
+  password: "your_password"  # Change this!
+  database: "neo4j"
+
+# Logging Settings
+logging:
+  level: "INFO"           # DEBUG, INFO, WARNING, ERROR
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan> - <level>{message}</level>"
+  
+  # Log files
+  file:
+    enabled: true
+    path: "logs/extraction_{time:YYYY-MM-DD}.log"
+    rotation: "1 day"
+    retention: "7 days"
+
+# Relationship Types (for reference)
+relationship_types:
+  backward:
+    - "Builds-Upon"      # Methodological adoption
+    - "Originates"       # Addresses identified gap
+    - "Investigates"     # Analyzes properties/behaviors
+  
+  forward:
+    - "Advances"         # Refines within same domain
+    - "Transfers"        # Applies to different domain
+    - "Benchmarks"       # Quantitative comparison
+    - "Investigates"     # Analyzes properties/behaviors
+
+

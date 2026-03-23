@@ -8,13 +8,16 @@ Framework for evaluating relationship extraction quality:
 - Result analysis
 """
 
-from citation_semantics.evaluation.evaluator import Evaluator
+from citation_semantics.evaluation.evaluator import RelationshipEvaluator
 from citation_semantics.evaluation.metrics import EvaluationMetrics
 from citation_semantics.evaluation.anthropic_client import AnthropicClient
 
+# Backward compatibility alias
+Evaluator = RelationshipEvaluator
+
 __all__ = [
-    "Evaluator",
+    "RelationshipEvaluator",
+    "Evaluator",  # Backward compatibility
     "EvaluationMetrics",
     "AnthropicClient",
 ]
-

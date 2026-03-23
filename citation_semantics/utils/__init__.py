@@ -21,4 +21,3 @@ __all__ = [
     "format_authors",
     "sanitize_text",
 ]
-

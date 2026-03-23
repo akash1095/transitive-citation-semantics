@@ -1,0 +1,87 @@
+deberta:
+  seed_paper_id: "14b65a86c82e38fce0eb3506e0d4084ad5cdb583"
+  seed_name: "DeBERTa"
+  seed_year: 2021
+  domain: "NLP"
+
+  filters:
+    L_minus_2:
+      year_range: null              # CHANGED: No year filter for backward
+      citation_filter: 50
+      max_papers: null
+      limit_per_paper: 10           # CHANGED: Reduced from 100
+      expand_years: false
+      sort_by: "citationCount"      # ADDED
+
+    L_minus_1:
+      year_range: null              # CHANGED: No year filter for backward
+      citation_filter: 10
+      max_papers: 2000
+      limit_per_paper: 100         # CHANGED: No limit (seed has ~30 refs)
+      expand_years: false
+      sort_by: "citationCount"      # ADDED (for consistency)
+
+    L_plus_1:
+      year_range: "2021:2025"
+      citation_filter: 10
+      max_papers: 2000
+      limit_per_paper: 100         # CHANGED: No limit for L+1 (keep all)
+      expand_years: true           # Small result set (~1,800)
+      sort_by: "citationCount"      # ADDED
+
+    L_plus_2:
+      year_range: "2021:2025"
+      citation_thresholds:
+        2021: 30
+        2022: 20
+        2023: 15
+        2024: 5
+        2025: 3
+      max_papers: 5000
+      limit_per_paper: 25           # CHANGED: Reduced from 50 for balance
+      expand_years: false
+      sort_by: "citationCount"
+
+vit:
+  seed_paper_id: "268d347e8a55b5eb82fb5e7d2f800e33c75ab18a"
+  seed_name: "Vision Transformer"
+  seed_year: 2021
+  domain: "Computer Vision"
+
+  filters:
+    L_minus_2:
+      year_range: null              # CHANGED: No year filter
+      citation_filter: 50
+      max_papers: null
+      limit_per_paper: 10           # CHANGED: Reduced from 100
+      expand_years: false
+      sort_by: "citationCount"
+
+    L_minus_1:
+      year_range: null              # CHANGED: No year filter
+      citation_filter: 10
+      max_papers: 2000
+      limit_per_paper: 100         # CHANGED: No limit
+      expand_years: false           # CHANGED: Small result set
+      sort_by: "citationCount"
+
+    L_plus_1:
+      year_range: "2021:2025"
+      citation_filter: 10
+      max_papers: 2000
+      limit_per_paper: 100         # CHANGED: Keep ALL L+1
+      expand_years: true            # KEEP: Large result set (11K+)
+      sort_by: "citationCount"
+
+    L_plus_2:
+      year_range: "2021:2025"
+      citation_thresholds:
+        2021: 30
+        2022: 20
+        2023: 15
+        2024: 5
+        2025: 3
+      max_papers: 5000              # ADDED: Match DeBERTa
+      limit_per_paper: 25           # CHANGED: Reduced from 50
+      expand_years: false
+      sort_by: "citationCount"

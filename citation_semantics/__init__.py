@@ -1,9 +1,9 @@
 """
 Transitive Citation Semantics Framework
 
-A framework for analyzing how semantic relationship types propagate across 
-citation generations in scientific literature. Constructs five-layer citation 
-graphs (L-2 through L+2) and classifies relationships using direction-aware 
+A framework for analyzing how semantic relationship types propagate across
+citation generations in scientific literature. Constructs five-layer citation
+graphs (L-2 through L+2) and classifies relationships using direction-aware
 Large Language Models.
 
 Main Components:
@@ -23,4 +23,3 @@ __all__ = [
     "Config",
     "__version__",
 ]
-

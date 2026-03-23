@@ -26,8 +26,7 @@ This framework enables researchers to:
 transitive-citation-semantics/
 ├── citation_semantics/              # Main package
 │   ├── citation_graph/              # Citation graph construction
-│   │   ├── graph_builder.py         # Build 5-layer citation graph
-│   │   ├── layer_constructor.py     # Construct L-2 to L+2 layers
+│   │   ├── graph_builder.py         # Build 5-layer citation graph (L-2 to L+2)
 │   │   └── traversal.py             # Graph traversal utilities
 │   │
 │   ├── knowledge_graph/             # Neo4j knowledge graph (PRIMARY)
@@ -272,11 +271,56 @@ jupyter notebook notebooks/01_quick_start.ipynb
 
 ### 1. Multi-Layer Citation Graph Construction
 
-- **L0**: Seed paper
+The framework builds a 5-layer citation graph centered on a seed paper:
+
+- **L0**: Seed paper (starting point)
 - **L-1**: Papers referenced by seed paper
 - **L-2**: Papers referenced by L-1 papers
 - **L+1**: Papers citing the seed paper
 - **L+2**: Papers citing L+1 papers
+
+#### Step-by-Step Collection Process
+
+```
+1. Start with Seed Paper (L0)
+   └─> Add to Neo4j with layer=0
+
+2. Build Backward Layers (References):
+
+   L-1: Get references OF seed paper
+   └─> For each reference:
+       ├─> Add paper to Neo4j with layer=-1
+       └─> Add CITES relationship (reference ← seed)
+
+   L-2: Get references OF L-1 papers
+   └─> For each L-1 paper:
+       └─> Get its references
+           └─> For each reference:
+               ├─> Add paper to Neo4j with layer=-2
+               └─> Add CITES relationship (L-2 paper ← L-1 paper)
+
+3. Build Forward Layers (Citations):
+
+   L+1: Get citations OF seed paper
+   └─> For each citation:
+       ├─> Add paper to Neo4j with layer=+1
+       └─> Add CITES relationship (citation → seed)
+
+   L+2: Get citations OF L+1 papers
+   └─> For each L+1 paper:
+       └─> Get its citations
+           └─> For each citation:
+               ├─> Add paper to Neo4j with layer=+2
+               └─> Add CITES relationship (L+2 paper → L+1 paper)
+```
+
+**Example:** For a seed paper with 50 references and 100 citations, limiting to 100 papers per layer:
+- **L-2**: ~100 papers (50 L-1 papers × 2 refs each)
+- **L-1**: 50 papers (references of seed)
+- **L0**: 1 paper (seed)
+- **L+1**: 100 papers (citations of seed)
+- **L+2**: ~100 papers (100 L+1 papers × 1 citation each)
+- **Total**: ~351 papers across 5 layers
 
 ### 2. Semantic Relationship Extraction
 

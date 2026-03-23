@@ -1,12 +1,13 @@
 services:
-  neo4j:
+  # Neo4j for DeBERTa Graph
+  neo4j-deberta:
     image: neo4j:latest
-    container_name: neo4j
+    container_name: tcn-neo4j-deberta
     volumes:
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j/logs:/logs
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j/data:/data
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j/plugins:/plugins
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j/import:/var/lib/neo4j/import
+      - ${NEO4J_HOME:-./neo4j-volumes}/deberta/logs:/logs
+      - ${NEO4J_HOME:-./neo4j-volumes}/deberta/data:/data
+      - ${NEO4J_HOME:-./neo4j-volumes}/deberta/plugins:/plugins
+      - ${NEO4J_HOME:-./neo4j-volumes}/deberta/import:/var/lib/neo4j/import
     environment:
       - NEO4J_AUTH=neo4j/your_password
       - NEO4J_server_memory_pagecache_size=512M
@@ -17,70 +18,86 @@ services:
       - "7687:7687"
     restart: always
     networks:
-      - neo4j_net
+      - tcn_network
 
+  # Neo4j for ViT (Vision Transformer) Graph
+  neo4j-vit:
+    image: neo4j:latest
+    container_name: tcn-neo4j-vit
+    volumes:
+      - ${NEO4J_HOME:-./neo4j-volumes}/vit/logs:/logs
+      - ${NEO4J_HOME:-./neo4j-volumes}/vit/data:/data
+      - ${NEO4J_HOME:-./neo4j-volumes}/vit/plugins:/plugins
+      - ${NEO4J_HOME:-./neo4j-volumes}/vit/import:/var/lib/neo4j/import
+    environment:
+      - NEO4J_AUTH=neo4j/your_password
+      - NEO4J_server_memory_pagecache_size=512M
+      - NEO4J_server_memory_heap_initial__size=512M
+      - NEO4J_server_memory_heap_max__size=1G
+    ports:
+      - "7475:7474"  # Different port for browser
+      - "7688:7687"  # Different port for bolt
+    restart: always
+    networks:
+      - tcn_network
+
+  # Neo4j for ViT (Vision Transformer) Graph
   neo4j-test:
     image: neo4j:latest
-    container_name: neo4j-test
+    container_name: tcn-neo4j-test
     volumes:
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-test/logs:/logs
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-test/data:/data
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-test/plugins:/plugins
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-test/import:/var/lib/neo4j/import
-    environment:
-      - NEO4J_AUTH=neo4j/test_password
-      - NEO4J_server_memory_pagecache_size=512M
-      - NEO4J_server_memory_heap_initial__size=512M
-      - NEO4J_server_memory_heap_max__size=1G
-    ports:
-      - "8474:7474"
-      - "8687:7687"
-    restart: always
-    networks:
-      - neo4j_net
-
-  neo4j-forward:
-    image: neo4j:2025.12.1
-    container_name: neo4j-forward
-    volumes:
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-forward/logs:/logs
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-forward/data:/data
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-forward/plugins:/plugins
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-forward/import:/var/lib/neo4j/import
-    environment:
-      - NEO4J_AUTH=neo4j/your_password
-      - NEO4J_server_memory_pagecache_size=1G
-      - NEO4J_server_memory_heap_initial__size=1G
-      - NEO4J_server_memory_heap_max__size=1G
-    ports:
-      - "8475:7474"
-      - "8688:7687"
-    restart: always
-    networks:
-      - neo4j_net
-
-  neo4j-kgfusion:
-    image: neo4j:latest
-    container_name: neo4j-kgfusion
-    volumes:
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-kgfusion/logs:/logs
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-kgfusion/data:/data
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-kgfusion/plugins:/plugins
-      - ${NEO4J_HOME:-./neo4j-volumes}/neo4j-kgfusion/import:/var/lib/neo4j/import
+      - ${NEO4J_HOME:-./neo4j-volumes}/test/logs:/logs
+      - ${NEO4J_HOME:-./neo4j-volumes}/test/data:/data
+      - ${NEO4J_HOME:-./neo4j-volumes}/test/plugins:/plugins
+      - ${NEO4J_HOME:-./neo4j-volumes}/test/import:/var/lib/neo4j/import
     environment:
       - NEO4J_AUTH=neo4j/your_password
       - NEO4J_server_memory_pagecache_size=512M
       - NEO4J_server_memory_heap_initial__size=512M
       - NEO4J_server_memory_heap_max__size=1G
     ports:
-      - "9474:7474"
-      - "9687:7687"
+      - "7476:7474"  # Different port for browser
+      - "7689:7687"  # Different port for bolt
     restart: always
     networks:
-      - neo4j_net
+      - tcn_network
+
+  # NeoDash for DeBERTa
+#  neodash-deberta:
+#    image: neo4jlabs/neodash
+#    platform: linux/amd64
+#    container_name: tcn-neodash-deberta
+#    ports:
+#      - "5005:5005"
+#    environment:
+#      - NEO4J_URI=bolt://neo4j-deberta:7687
+#      - NEO4J_USER=neo4j
+#      - NEO4J_PASSWORD=your_password
+#    depends_on:
+#      - neo4j-deberta
+#    restart: always
+#    networks:
+#      - tcn_network
+#
+#  # NeoDash for ViT
+#  neodash-vit:
+#    image: neo4jlabs/neodash
+#    platform: linux/amd64
+#    container_name: tcn-neodash-vit
+#    ports:
+#      - "5006:5005"  # Different port
+#    environment:
+#      - NEO4J_URI=bolt://neo4j-vit:7687
+#      - NEO4J_USER=neo4j
+#      - NEO4J_PASSWORD=your_password
+#    depends_on:
+#      - neo4j-vit
+#    restart: always
+#    networks:
+#      - tcn_network
 
 networks:
-  neo4j_net:
+  tcn_network:
     driver: bridge
     external: true
-    name: knowledge-graph-network
+    name: tcn_network

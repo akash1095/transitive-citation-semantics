@@ -41,6 +41,7 @@ pyvis = "^0.3.2"
 tqdm = "^4.66.0"
 pyyaml = "^6.0.0"
 requests = "^2.31.0"
+langchain-openai = "^1.1.11"
 
 [tool.poetry.group.dev.dependencies]
 ipython = "^9.5.0"

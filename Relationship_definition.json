@@ -1,0 +1,302 @@
+{
+  "taxonomy": {
+    "name": "Direction-Aware Citation Relationship Taxonomy",
+    "version": "1.0",
+    "total_types": 6,
+    "description": "Six-type taxonomy for semantic relationship classification in citation cascades, derived from Jurgens (2018), Teufel (2006), and Lauscher (2021) with direction-awareness and domain-boundary distinctions added.",
+    "relationship_types": [
+      {
+        "id": 1,
+        "name": "Builds-Upon",
+        "direction": "backward",
+        "applicable_layers": ["L-2→L-1", "L-1→L0"],
+        "definition": "Seed paper adopts, extends, or implements methodological components from the referenced work. The referenced work provides prerequisite knowledge or foundational techniques that the seed directly utilizes.",
+        "classification_criteria": [
+          "Seed explicitly adopts method, algorithm, or architecture from reference",
+          "Referenced work provides technical foundation or methodological building block",
+          "Relationship is one of direct methodological dependency",
+          "Implementation or extension of reference's technical approach"
+        ],
+        "examples": [
+          "Our attention mechanism builds upon the approach proposed by Bahdanau et al. (2015)",
+          "We adopt the positional encoding scheme from Vaswani et al. (2017)",
+          "Following the transformer architecture of Vaswani et al. (2017), we implement..."
+        ],
+        "derived_from": {
+          "sources": [
+            {
+              "paper": "Jurgens et al. (2018)",
+              "type": "Uses",
+              "relationship": "Subset - backward direction only"
+            },
+            {
+              "paper": "Teufel et al. (2006)",
+              "type": "Basis",
+              "relationship": "Direct mapping with direction constraint"
+            }
+          ]
+        },
+        "counter_examples": [
+          "Our work addresses the limitation identified by Smith et al. → This is Originates",
+          "Paper X applies our method to computer vision → This is Transfers (forward)"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Originates",
+        "direction": "backward",
+        "applicable_layers": ["L-2→L-1", "L-1→L0"],
+        "definition": "Seed paper addresses a problem, gap, or limitation explicitly identified in the referenced work. The referenced work establishes the open question or challenge that the seed solves.",
+        "classification_criteria": [
+          "Referenced work identifies gap, limitation, or open problem",
+          "Seed explicitly addresses or solves that identified gap",
+          "Relationship is motivational rather than methodological",
+          "Seed fills void established by reference"
+        ],
+        "examples": [
+          "Smith et al. (2018) identified the computational bottleneck in attention mechanisms; we address this limitation by...",
+          "Our work solves the open problem raised by Johnson et al. (2019)",
+          "The gap identified in prior work (Lee et al., 2020) motivates our approach"
+        ],
+        "derived_from": {
+          "sources": [
+            {
+              "paper": "Jurgens et al. (2018)",
+              "type": "Motivation",
+              "relationship": "Direct mapping with direction constraint"
+            },
+            {
+              "paper": "Teufel et al. (2006)",
+              "type": "Weak-Point",
+              "relationship": "Subset - when addressing limitation, not just analyzing"
+            }
+          ]
+        },
+        "counter_examples": [
+          "We adopt the method from Smith et al. → This is Builds-Upon",
+          "We analyze limitations of Smith et al.'s approach → This is Investigates"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Advances",
+        "direction": "forward",
+        "applicable_layers": ["L0→L+1", "L+1→L+2"],
+        "definition": "Citing paper refines, modifies, or generalizes the seed's methodology while remaining within the same domain or problem context. Includes architectural variants, algorithmic improvements, and theoretical extensions that maintain domain continuity.",
+        "classification_criteria": [
+          "Citing paper modifies or extends seed's methodology",
+          "Remains within seed's original domain (e.g., NLP→NLP, Vision→Vision)",
+          "Represents incremental or substantial methodological refinement",
+          "Does NOT cross domain boundaries"
+        ],
+        "examples": [
+          "Building on the Transformer (Vaswani et al., 2017), we introduce sparse attention for improved efficiency",
+          "Our model extends BERT's architecture with additional layers for better representation",
+          "We generalize the approach of Smith et al. (2020) to handle multi-task scenarios"
+        ],
+        "derived_from": {
+          "sources": [
+            {
+              "paper": "Jurgens et al. (2018)",
+              "type": "Extends",
+              "relationship": "Direct mapping with direction + domain constraints"
+            },
+            {
+              "paper": "Lauscher et al. (2021)",
+              "type": "Extension",
+              "relationship": "Direct mapping with domain constraint added"
+            }
+          ]
+        },
+        "counter_examples": [
+          "We apply Transformer to computer vision → This is Transfers (crosses domain)",
+          "We achieve 95% accuracy vs Transformer's 92% → This is Benchmarks",
+          "We analyze Transformer's attention patterns → This is Investigates"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Transfers",
+        "direction": "forward",
+        "applicable_layers": ["L0→L+1", "L+1→L+2"],
+        "definition": "Citing paper applies or adapts the seed's methodology to a different domain, modality, or problem context. Represents cross-domain knowledge transfer where methods originally developed for one area are reconfigured for another.",
+        "classification_criteria": [
+          "Citing paper applies seed's method to different domain",
+          "Clear domain boundary crossing (e.g., NLP→Vision, Vision→Speech, Text→Graphs)",
+          "Method adapted or reconfigured for new context",
+          "Explicit cross-domain transfer of knowledge"
+        ],
+        "examples": [
+          "Inspired by Transformers in NLP (Vaswani et al., 2017), we adapt the architecture for computer vision tasks",
+          "We apply the self-attention mechanism from Vaswani et al. (2017) to graph neural networks",
+          "Following the success of BERT in NLP, we transfer the approach to molecular property prediction"
+        ],
+        "derived_from": {
+          "sources": [
+            {
+              "paper": "Jurgens et al. (2018)",
+              "type": "Uses",
+              "relationship": "Subset - cross-domain application only"
+            },
+            {
+              "paper": "Teufel et al. (2006)",
+              "type": "Basis",
+              "relationship": "Subset - when applied to new domain"
+            }
+          ],
+          "innovation": "Explicitly distinguishes cross-domain transfer from within-domain extension (Advances)"
+        },
+        "counter_examples": [
+          "We refine Transformer for machine translation → This is Advances (same domain)",
+          "We compare our Vision Transformer against ResNet → This is Benchmarks"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Benchmarks",
+        "direction": "forward",
+        "applicable_layers": ["L0→L+1", "L+1→L+2"],
+        "definition": "Citing paper conducts empirical performance comparison against the seed with quantitative evidence. Requires numerical metrics demonstrating relative performance (accuracy, speed, efficiency, etc.).",
+        "classification_criteria": [
+          "Citing paper reports quantitative comparison against seed",
+          "Includes numerical metrics (accuracy, F1, BLEU, speed, memory, etc.)",
+          "Empirical evaluation with concrete evidence",
+          "Performance-oriented comparison"
+        ],
+        "examples": [
+          "Our model achieves 95.2% accuracy on ImageNet, surpassing Vision Transformer's 93.1% (Dosovitskiy et al., 2021)",
+          "We reduce inference time by 40% compared to the Transformer baseline (Vaswani et al., 2017)",
+          "Table 2 shows our approach outperforms BERT with 2.3 points improvement on GLUE benchmark"
+        ],
+        "derived_from": {
+          "sources": [
+            {
+              "paper": "Jurgens et al. (2018)",
+              "type": "CompareOrContrast",
+              "relationship": "Subset - quantitative empirical comparison only"
+            },
+            {
+              "paper": "Teufel et al. (2006)",
+              "type": "Comparison",
+              "relationship": "Subset - performance benchmarking only"
+            },
+            {
+              "paper": "Lauscher et al. (2021)",
+              "type": "CompareOrContrast",
+              "relationship": "Subset - empirical comparison with metrics"
+            }
+          ],
+          "innovation": "Requires quantitative evidence, distinguishing empirical benchmarking from qualitative comparison"
+        },
+        "counter_examples": [
+          "Our approach is conceptually similar to Smith et al. → Not Benchmarks (no numbers)",
+          "We analyze why Transformer performs well → This is Investigates"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "Investigates",
+        "direction": "bidirectional",
+        "applicable_layers": ["L-2→L-1", "L-1→L0", "L0→L+1", "L+1→L+2"],
+        "definition": "Paper conducts systematic analytical investigation examining properties, behaviors, limitations, or theoretical characteristics of the target work. Includes ablation studies, probing analyses, theoretical investigations, and meta-research.",
+        "classification_criteria": [
+          "Systematic analysis of properties or behaviors",
+          "Ablation studies, probing experiments, or theoretical analysis",
+          "Meta-research examining characteristics of methods",
+          "NOT just using or extending, but analyzing/investigating"
+        ],
+        "examples": [
+          "We conduct ablation studies to understand which components of Transformer contribute most to performance",
+          "Our analysis reveals that attention heads in BERT specialize in different linguistic phenomena",
+          "We investigate the theoretical properties of the optimization landscape in neural networks",
+          "This work probes the limitations of Vision Transformer on out-of-distribution data"
+        ],
+        "derived_from": {
+          "sources": [
+            {
+              "paper": "Teufel et al. (2006)",
+              "type": "Weak-Point",
+              "relationship": "Subset - when analyzing, not addressing"
+            },
+            {
+              "paper": "Lauscher et al. (2021)",
+              "type": "Motivation",
+              "relationship": "Subset - analytical investigation context"
+            }
+          ],
+          "innovation": "Explicitly bidirectional, captures meta-research and analytical work not covered by other types"
+        },
+        "counter_examples": [
+          "We extend Transformer with sparse attention → This is Advances",
+          "We apply Transformer to graphs → This is Transfers",
+          "We achieve better accuracy than Transformer → This is Benchmarks"
+        ],
+        "bidirectional_note": "Investigates is the ONLY bidirectional type. It can apply both backward (analyzing referenced work) and forward (analyzing seed work)."
+      }
+    ],
+    "usage_notes": {
+      "direction_handling": {
+        "backward_types": ["Builds-Upon", "Originates", "Investigates"],
+        "forward_types": ["Advances", "Transfers", "Benchmarks", "Investigates"],
+        "classification_strategy": "First determine edge direction (backward/forward), then select from applicable types for that direction"
+      },
+      "mutual_exclusivity": {
+        "note": "Types are NOT mutually exclusive. A single citation can embody multiple relationships.",
+        "example": "A paper might TRANSFER Transformer to vision (Transfers) AND report superior accuracy (Benchmarks). Classify as both.",
+        "handling": "LLM should output all applicable types, not force single-label classification"
+      },
+      "domain_boundaries": {
+        "note": "Distinguishing Advances vs Transfers requires domain judgment",
+        "examples": {
+          "within_domain": [
+            "NLP → NLP (machine translation → question answering) = Advances",
+            "Vision → Vision (image classification → object detection) = Advances"
+          ],
+          "cross_domain": [
+            "NLP → Vision = Transfers",
+            "Vision → Speech = Transfers",
+            "Text → Graphs = Transfers",
+            "Images → 3D = Transfers"
+          ]
+        }
+      },
+      "evidence_requirements": {
+        "Benchmarks": "REQUIRES numerical metrics. If comparison is qualitative only, classify as Investigates or do not classify as Benchmarks.",
+        "Builds-Upon": "REQUIRES explicit methodological adoption. General influence without technical dependency is not Builds-Upon.",
+        "Originates": "REQUIRES explicit gap/limitation in reference that seed addresses. General motivation is not sufficient."
+      }
+    },
+    "prompt_templates": {
+      "backward_prompt": {
+        "context": "Use this template for L-2→L-1 and L-1→L0 edges",
+        "candidate_types": ["Builds-Upon", "Originates", "Investigates"],
+        "template": "Paper A (citing) references Paper B (cited). Determine which backward relationship types apply. Consider: Does A adopt B's methods (Builds-Upon)? Does A address gaps identified by B (Originates)? Does A analyze B's properties (Investigates)?"
+      },
+      "forward_prompt": {
+        "context": "Use this template for L0→L+1 and L+1→L+2 edges",
+        "candidate_types": ["Advances", "Transfers", "Benchmarks", "Investigates"],
+        "template": "Paper A (citing) cites Paper B (cited). Determine which forward relationship types apply. Consider: Does A refine B's methods within the same domain (Advances)? Does A apply B's methods to a different domain (Transfers)? Does A empirically compare against B with numbers (Benchmarks)? Does A analyze B's properties (Investigates)?"
+      }
+    },
+    "validation_metrics": {
+      "target_coverage": ">92%",
+      "target_distribution": {
+        "min_per_type": "2%",
+        "max_per_type": "40%",
+        "note": "Balanced distribution indicates appropriate granularity"
+      },
+      "transition_matrix_density": {
+        "min_observations_per_cell": 10,
+        "note": "Sufficient for statistical reliability"
+      }
+    }
+  },
+  "metadata": {
+    "created": "2025-03-09",
+    "version": "1.0",
+    "authors": ["Akash Sujith V", "Krishna Kumari R"],
+    "institution": "SRM Institute of Science and Technology",
+    "license": "CC BY 4.0",
+    "citation": "Sujith V, A., & Kumari R, K. (2025). Semantic Relationship Type Transitions Across Citation Cascades. ACM TIST (under review)."
+  }
+}

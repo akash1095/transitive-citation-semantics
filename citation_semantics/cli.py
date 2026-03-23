@@ -13,20 +13,22 @@ from citation_semantics.utils.logger import setup_logger
 
 
 @click.group()
-@click.option("--config", "-c", type=click.Path(exists=True), help="Path to config YAML file")
+@click.option(
+    "--config", "-c", type=click.Path(exists=True), help="Path to config YAML file"
+)
 @click.option("--log-level", "-l", default="INFO", help="Logging level")
 @click.pass_context
 def main(ctx, config, log_level):
     """Citation Semantics Framework - Analyze semantic relationships in citation graphs."""
     # Setup logging
     setup_logger(log_level=log_level)
-    
+
     # Load configuration
     if config:
         ctx.obj = Config.from_yaml(config)
     else:
         ctx.obj = Config()
-    
+
     logger.info("Citation Semantics CLI initialized")
 
 
@@ -39,8 +41,10 @@ def main(ctx, config, log_level):
 def build_graph(ctx, seed_paper_id, backward, forward, max_papers):
     """Build citation graph from seed paper."""
     logger.info(f"Building citation graph for seed: {seed_paper_id}")
-    logger.info(f"Layers: L-{backward} to L+{forward}, max {max_papers} papers per layer")
-    
+    logger.info(
+        f"Layers: L-{backward} to L+{forward}, max {max_papers} papers per layer"
+    )
+
     # Placeholder implementation
     click.echo(f"Building graph for {seed_paper_id}...")
     click.echo("Graph building not yet implemented")
@@ -54,7 +58,7 @@ def build_graph(ctx, seed_paper_id, backward, forward, max_papers):
 def extract_relationships(ctx, layer_from, layer_to, model):
     """Extract semantic relationships between papers."""
     logger.info(f"Extracting relationships from layer {layer_from} to {layer_to}")
-    
+
     # Placeholder implementation
     click.echo(f"Extracting relationships using {model}...")
     click.echo("Relationship extraction not yet implemented")
@@ -66,7 +70,7 @@ def extract_relationships(ctx, layer_from, layer_to, model):
 def evaluate(ctx, output):
     """Evaluate extracted relationships."""
     logger.info("Running evaluation")
-    
+
     # Placeholder implementation
     click.echo("Evaluating relationships...")
     click.echo("Evaluation not yet implemented")
@@ -79,7 +83,7 @@ def evaluate(ctx, output):
 def run_pipeline(ctx, seed_paper_id, output_dir):
     """Run complete pipeline from seed paper to evaluation."""
     logger.info(f"Running complete pipeline for {seed_paper_id}")
-    
+
     # Placeholder implementation
     click.echo(f"Running pipeline for {seed_paper_id}...")
     click.echo("1. Building citation graph...")
@@ -94,7 +98,7 @@ def run_pipeline(ctx, seed_paper_id, output_dir):
 def query_graph(ctx, query):
     """Query the knowledge graph using Cypher."""
     logger.info(f"Executing query: {query}")
-    
+
     # Placeholder implementation
     click.echo(f"Executing: {query}")
     click.echo("Query execution not yet implemented")
@@ -114,4 +118,3 @@ def status(ctx):
 
 if __name__ == "__main__":
     main()
-
