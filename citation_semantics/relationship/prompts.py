@@ -1,5 +1,4 @@
-from typing import Dict, Any, List, Optional
-
+from typing import Any, Dict, List, Optional
 
 # System prompt for all relationship extraction tasks
 SYSTEM_PROMPT = """You are an intelligent research paper analyst specializing in semantic citation relationship classification.
@@ -135,7 +134,7 @@ Use the definitions below and select **all** that are supported by evidence.
 
 ### 2.1 Advances
 
-**Advances** = CITING paper applies the same method in the **same domain and problem**.
+**Advances** = CITING paper applies and extend the same method in the **same domain and problem**.
 
 - Uses the **same main method** as the CITED paper (not a completely different approach).
 - Works in the **same domain and same main problem type** as the CITED paper.
@@ -208,11 +207,110 @@ Use this schema:
 
 (Include one object per selected relationship type in the "relationships" array.)"""
 
+PROMPT_WITH_CONTEXT = """Analyze how the **CITING** paper relates to the **CITED** paper.
+
+## 1. Input Information
+
+### 1.1 CITING PAPER (newer)
+
+- **CITING PAPER** is the newer paper that references the CITED paper.
+- **Title:** {citing_title}
+- **Abstract:** {citing_abstract}
+
+### 1.2 CITED PAPER (older, referenced)
+
+- **CITED PAPER** is the older paper that is referenced by the CITING paper.
+- **Title:** {cited_title}
+- **Abstract:** {cited_abstract}
+
+### 1.3 CITATION CONTEXT
+
+How the CITING paper refers to or uses the CITED paper:
+
+{citation_context}
+
+---
+
+## 2. Relationship Types (select all that apply)
+
+You classify the relationship from **CITING** paper to **CITED** paper.
+Use the definitions below and select **all** that are supported by context and abstract evidence.
+
+
+### Advances
+**Advances** = CITING paper applies and extend the same method in the **same domain and problem**.
+
+- Extends CITED paper’s data, methods, etc in same domain and problem.
+- Works in the **same domain and same main problem type** as the CITED paper.
+- Main goal is to **improve or refine** this method in that same domain/problem (for example, better performance, efficiency, or robustness).
+
+### Transfers
+**Transfers** = CITING paper applies the same method to a **different domain or different problem**.
+
+- Uses the **same main method** from the CITED paper.
+- Uses data, methods, etc., from the CITED paper to solve a similar problem.
+- Provides  relevant  information for this domain or problem that the CITED paper does not (for example, new data, evaluation, or motivation).
+- Applies it to a **different domain or clearly different problem** (for example, NLP -> vision, or from classification to generation).
+- Main goal is to **apply or adapt** the method in this new domain/problem, not to improve it in the original setting.
+
+### Benchmarks
+**Benchmarks** = CITING paper expresses similarity and differences between the two methods in terms of **quantitative metrics in CITED paper.
+
+- Expresses similarity and differences between the two methods in terms of **quantitative metrics**.
+- The CITING paper directly compares its method against the CITED method using quantitative numerical evidence on a shared experimental setting, and explicitly claims or demonstrates a performance difference.
+- Directly **compares** the CITING and CITED methods on at least one **shared task, dataset, or experimental setting**.
+- **Shows or claims** that the CITING work is **better, stronger, or significantly different** than the CITED work based on these numbers.
+
+### Originates
+**Originates** = CITING paper addresses a problem, limitation, or idea that comes from the cited work.
+
+- CITED paper illustrates need for data, goals,methods, or evaluation that the CITING paper then addresses.
+- CITED paper **states or implies** a limitation, open problem, or future work direction.
+- CITING paper **directly targets** that limitation or open problem (for example, “we address the limitation identified by X”).
+- Role of the CITED paper is mainly **conceptual or motivational origin**, not a core technical component.
+
+---
+
+## 3. Rules for Classification
+
+- Use the **CITATION CONTEXT** and **both abstracts** as evidence.
+- Relationship types are **not mutually exclusive**. You may output **multiple** types if clearly supported.
+- STRICTLY If there is **no clear evidence** for a type, **do not** assign that type.
+
+For **each selected relationship type**, you must:
+
+- Set "evidence" to a **direct quote** from the context or abstract (maximum **30 words**). 
+- Set "explanation" to a **short reason** (maximum **30 words**) describing why this relationship holds.
+
+---
+
+## 4. Output Format (JSON only)
+
+You **must** respond with **valid JSON only**, no extra text or markdown.
+ - Types : "Originates", "Advances", "Transfers", "Benchmarks".
+-  Confidence : "high" or "low"
+**Output JSON:**
+
+```json
+{{
+  "relationships": [
+    {{
+      "type": "Types",
+      "confidence": "Confidence",
+      "evidence": "quote from context or abstract (<= 30 words)",
+      "explanation": "short reason (<= 30 words)"
+    }}
+  ]
+}}
+```
+Begin you reasoning analysis by carefully reading the CITING and CITED abstracts and the CITATION CONTEXT.
+"""
+
 
 def format_prompt(
     citing_paper: Dict[str, Any],
     cited_paper: Dict[str, Any],
-    direction: str,
+    direction: str | None = None,
     citation_contexts: Optional[List[str]] = None,
 ) -> str:
     """Format relationship extraction prompt based on direction.
@@ -222,7 +320,6 @@ def format_prompt(
         cited_paper: Cited paper with 'title' and 'abstract'
         direction: Either 'backward' or 'forward'
         citation_contexts: Optional list of citation context snippets
-        citation_intents: Optional list of citation intents
 
     Returns:
         Formatted prompt string
@@ -236,7 +333,6 @@ def format_prompt(
     if citation_contexts and len(citation_contexts) > 0:
         context_text = "\n\n".join(ctx for ctx in citation_contexts if ctx)
 
-
         if direction == "backward":
             return BACKWARD_PROMPT_WITH_CONTEXT.format(
                 citing_title=citing_title,
@@ -245,7 +341,7 @@ def format_prompt(
                 cited_abstract=cited_abstract,
                 citation_context=context_text,
             )
-        else:  # forward
+        elif direction == "forward":
             return FORWARD_PROMPT_WITH_CONTEXT.format(
                 citing_title=citing_title,
                 citing_abstract=citing_abstract,
@@ -253,6 +349,17 @@ def format_prompt(
                 cited_abstract=cited_abstract,
                 citation_context=context_text,
             )
+
+        else:
+            # Default to context-aware prompt if direction is not specified
+            return PROMPT_WITH_CONTEXT.format(
+                citing_title=citing_title,
+                citing_abstract=citing_abstract,
+                cited_title=cited_title,
+                cited_abstract=cited_abstract,
+                citation_context=context_text,
+            )
+
     else:
         if direction == "backward":
             return BACKWARD_PROMPT_WITH_CONTEXT.format(
@@ -262,8 +369,16 @@ def format_prompt(
                 cited_abstract=cited_abstract,
                 citation_context="N/A",
             )
-        else:  # forward
+        elif direction == "forward":  # forward
             return FORWARD_PROMPT_WITH_CONTEXT.format(
+                citing_title=citing_title,
+                citing_abstract=citing_abstract,
+                cited_title=cited_title,
+                cited_abstract=cited_abstract,
+                citation_context="N/A",
+            )
+        else:
+            return PROMPT_WITH_CONTEXT.format(
                 citing_title=citing_title,
                 citing_abstract=citing_abstract,
                 cited_title=cited_title,

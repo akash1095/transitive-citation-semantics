@@ -1,9 +1,9 @@
 
 openai:
-  base_url: "http://198.53.64.194:35634/v1"  # vLLM endpoint (local or Vast.ai)
-  api_key: "63ec3fe2756d66b8cb832f307100e9259fe7e07e6db94c1747d16a3d9c06a273"  # Set to "EMPTY" for local vLLM, or your Vast.ai API key
+  base_url: "http://194.228.55.129:34507/v1"  # vLLM endpoint (local or Vast.ai)
+  api_key: "74c99ebf250865792d025428242f72a82cf7352f6be5217f59f06f81f7a92a23"  # Set to "EMPTY" for local vLLM, or your Vast.ai API key
   model: "Qwen/Qwen3-8B"  # Model name as served by vLLM
-  temperature: 0.0  # Low temperature for consistent extraction
+  temperature: 0.1  # Low temperature for consistent extraction
   max_tokens: 1024  # Max tokens to generate
   timeout: 120  # Request timeout in seconds
   max_retries: 3  # Number of retries on failure
@@ -32,7 +32,7 @@ extraction:
   # Monitor GPU with: watch -n 1 nvidia-smi
   # If you see OOM errors, reduce max_concurrent first, then batch_size
 
-  batch_size: 1           # Pairs per batch before saving to Neo4j
+  batch_size: 1          # Pairs per batch before saving to Neo4j
   max_concurrent: 8  # Parallel requests to vLLM (increase to 12-16 if stable)
 
   # Filters for citation pairs
@@ -49,7 +49,7 @@ extraction:
 
 # Neo4j Database Settings
 neo4j:
-  uri: "bolt://localhost:7687"
+  uri: "bolt://localhost:7688"
   username: "neo4j"
   password: "your_password"  # Change this!
   database: "neo4j"

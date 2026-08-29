@@ -268,6 +268,47 @@ class SemanticScholarClient:
         logger.debug(f"Fetched paper: {paper_id}")
         return response.json()
 
+    def get_paper_by_title(self, title: str, fields: Optional[List[str]] = None) -> Optional[Dict[str, Any]]:
+        """
+        Search for a paper by title and return the first match.
+
+        Args:
+            title: Paper title to search for
+            fields: List of fields to retrieve
+        Returns:
+            Paper metadata dictionary of the first search result or None if not found
+        """
+        if fields is None:
+            logger.debug("Calling get_paper_by_title with default fields")
+            fields = [
+                "paperId",
+                "corpusId",
+                "title",
+                "abstract",
+                "year",
+                "referenceCount",
+                "citationCount",
+                "influentialCitationCount",
+                "fieldsOfStudy",
+                "publicationTypes",
+                "publicationDate",
+                "isOpenAccess",
+            ]
+
+        url = f"{self.BASE_URL}/paper/search"
+        params = {"query": title, "fields": ",".join(fields), "limit": 1}
+
+        response = self.session.get(url, params=params, timeout=30)
+        response.raise_for_status()
+        time.sleep(self.rate_limit_delay)
+        results = response.json().get("data", [])
+        if results:
+            logger.debug(f"Found paper by title: {title}")
+            return results[0]
+        else:
+            logger.warning(f"No paper found with title: {title}")
+            return None
+
     @retry_on_rate_limit
     def _fetch_references_single_page(
         self,

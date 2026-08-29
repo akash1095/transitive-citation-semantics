@@ -154,7 +154,7 @@ def main():
     logger.info("Initializing Neo4j client...")
     neo4j_config = config.get("neo4j", {})
     neo4j_client = Neo4jClient(
-        uri=neo4j_config.get("uri", "bolt://localhost:7688"),
+        uri=neo4j_config.get("uri", "bolt://localhost:7687"),
         user=neo4j_config.get("username", "neo4j"),
         password=neo4j_config.get("password", ""),
         database=neo4j_config.get("database", "neo4j"),

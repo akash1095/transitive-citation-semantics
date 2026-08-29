@@ -8,8 +8,9 @@ Uses configuration file for citation filtering and year ranges.
 
 import os
 import sys
-import yaml
 from pathlib import Path
+
+import yaml
 
 # Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -135,8 +136,8 @@ def main():
         logger.info("Layers: L-2, L-1, L0, L+1, L+2")
 
         stats = builder.build_layers(
-            backward=2,
-            forward=2,
+            backward=0,
+            forward=3,
             max_papers_per_layer=None,  # Default to unlimited (overridden by layer_config)
             rate_limit_delay=3.0 if not ss_api_key else 0.5,
             layer_config=config.get("filters", {}),  # ← Use filters from config

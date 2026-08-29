@@ -40,6 +40,26 @@ services:
     restart: always
     networks:
       - tcn_network
+        
+  neo4j-sybkglm:
+    image: neo4j:latest
+    container_name: tcn-neo4j-sybkglm
+    volumes:
+      - ${NEO4J_HOME:-./neo4j-volumes}/sybkglm/logs:/logs
+      - ${NEO4J_HOME:-./neo4j-volumes}/sybkglm/data:/data
+      - ${NEO4J_HOME:-./neo4j-volumes}/sybkglm/plugins:/plugins
+      - ${NEO4J_HOME:-./neo4j-volumes}/sybkglm/import:/var/lib/neo4j/import
+    environment:
+      - NEO4J_AUTH=neo4j/your_password
+      - NEO4J_server_memory_pagecache_size=512M
+      - NEO4J_server_memory_heap_initial__size=512M
+      - NEO4J_server_memory_heap_max__size=1G
+    ports:
+      - "7477:7474"  # Different port for browser
+      - "7690:7687"  # Different port for bolt
+    restart: always
+    networks:
+      - tcn_network
 
   # Neo4j for ViT (Vision Transformer) Graph
   neo4j-test:

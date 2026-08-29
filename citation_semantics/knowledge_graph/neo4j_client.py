@@ -301,40 +301,37 @@ class Neo4jClient:
         Returns:
             List of dictionaries with citing/cited paper info and citation metadata
         """
-        # After fix: (older)-[:CITES]->(newer)
-        # So: older paper cites/references newer paper? NO!
-        # Actually: older paper's work flows into newer paper
-        # The newer paper is the one that cites the older paper
-        # So we need: (older)-[:CITES]->(newer) where newer is citing, older is cited
+        # Semantic relationships are stored as: (citing)-[rel]->(cited)
+        # This matches the natural flow: citing paper has relationship to cited paper
         query = """
-        MATCH (older:Paper)-[cites:CITES]->(newer:Paper)
-        WHERE older.abstract IS NOT NULL
-          AND newer.abstract IS NOT NULL
+        MATCH (citing:Paper)-[cites:CITES]->(cited:Paper)
+        WHERE citing.abstract IS NOT NULL
+          AND cited.abstract IS NOT NULL
         """
 
         # Check that no semantic relationship exists
         query += """
           AND NOT EXISTS {
-              MATCH (older)-[r]-(newer)
+              MATCH (citing)-[r]-(cited)
               WHERE type(r) IN [
                 'BUILDS_UPON', 'ORIGINATES', 'ADVANCES',
                 'TRANSFERS', 'BENCHMARKS', 'INVESTIGATES'
               ]
           }
 
-        RETURN newer.paper_id AS citing_id,
-               newer.title AS citing_title,
-               newer.abstract AS citing_abstract,
-               newer.layer AS citing_layer,
-               newer.year AS citing_year,
-               older.paper_id AS cited_id,
-               older.title AS cited_title,
-               older.abstract AS cited_abstract,
-               older.layer AS cited_layer,
-               older.year AS cited_year,
+        RETURN citing.paper_id AS citing_id,
+               citing.title AS citing_title,
+               citing.abstract AS citing_abstract,
+               citing.layer AS citing_layer,
+               citing.year AS citing_year,
+               cited.paper_id AS cited_id,
+               cited.title AS cited_title,
+               cited.abstract AS cited_abstract,
+               cited.layer AS cited_layer,
+               cited.year AS cited_year,
                cites.contexts AS citation_contexts,
                cites.intents AS citation_intents
-        ORDER BY newer.citation_count DESC, older.citation_count DESC
+        ORDER BY citing.citation_count DESC, cited.citation_count DESC
         """
 
         if limit is not None:
